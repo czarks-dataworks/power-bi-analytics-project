@@ -1,5 +1,16 @@
 # Power BI Analytics Project
 
+<div align="center">
+<table>
+  <tr>
+    <td>
+      <img src="docs/report-page-1.png" alt="Power BI report, Page 1: KPI cards, monthly sales and orders, and each month's share of its year's sales" width="600">
+    </td>
+  </tr>
+</table>
+<em>Two-page Power BI report answering five business questions on sales, products, and customers</em>
+</div>
+
 ### Table of Contents
 
 &emsp; 📌 [Overview](#-overview) \
@@ -54,7 +65,7 @@ Power BI Desktop · Power Query (M) · Star schema modeling · Date table · DAX
 
 **Specifications**
 
-- **Data source:** The Gold layer of the DWP (`gold.fact_sales`, `gold.dim_customers`, `gold.dim_products`), plus the DAP's `gold.report_customers` view for customer segments. The Gold layer is already clean, so no data is re-cleaned in Power BI.
+- **Data source:** The Gold layer of the DWP (`gold.fact_sales`, `gold.dim_customers`, `gold.dim_products`), plus the DAP's `gold.report_customers` view for customer segments. The Gold layer is already clean, so Power Query only reapplies the DAP's rules (the NULL order date fill and customer segments) and adds report helpers.
 - **Scope:** 2011 to 2013, the only full years in the data.
 - **Consistency:** Definitions (such as the NULL order date fill and customer segments) and totals must match the DAP.
 - **Measures:** Only those a visual needs. No DAX is written for its own sake.
@@ -64,9 +75,9 @@ Power BI Desktop · Power Query (M) · Star schema modeling · Date table · DAX
 **Outputs**
 
 - **Semantic model:** A star schema with a generated date table, relationships, hidden technical columns, and sort orders
-- **DAX measures:** 10 measures, including time intelligence and share-of-total calculations
+- **DAX measures:** 10 measures, including time intelligence and percentage-of-total calculations
 - **Report:** Two pages answering five business questions (BQ1 to BQ5), with country and year slicers
-- **Documentation:** This README, including answers to each business question and reconciliation with the DAP
+- **Documentation:** This README and a [full analysis document](docs/business-q-a-recommendations.md) with answers, recommendations, and reconciliation with the DAP.
 
 > 💡 **Semantic model** is the layer between the database and the report. It holds the tables, how they relate, and the measures, so every chart uses the same definitions. Think of it as the report's dictionary and rulebook: it decides what "sales" or "customer" means before any chart is drawn.
 
@@ -74,19 +85,11 @@ Power BI Desktop · Power Query (M) · Star schema modeling · Date table · DAX
 
 Each visual is titled with the business question (BQ) it answers, and its subtitle gives the short answer.
 
-<div align="center">
-Page 1
-
-</div>
-
 [![Report Page 1: country slicer, year slicer, five KPI cards with year-over-year sales change, a line chart of monthly sales and orders (BQ1), and a line chart of each month's share of its year's sales (BQ2)](docs/report-page-1.png)](docs/report-page-1.png "View image file in this repository")
-
-<div align="center">
-Page 2
-
-</div>
+Page 1 · Answers BQ1 to BQ2
 
 [![Report Page 2: country slicer, a column chart of category share by year (BQ3), a table and matrix comparing customer segments (BQ4), and a heatmap of bike model line shares by year (BQ5)](docs/report-page-2.png)](docs/report-page-2.png "View image file in this repository")
+Page 2 · Answers BQ3 to BQ5
 
 **How to read and use the report**
 
@@ -361,7 +364,7 @@ Clicking **Refresh** without the setup below will produce a connection error, bu
 
 ## ✨ Credits
 
-This independent project builds on my DWP an DAP, that are based on the guided [SQL Data Warehouse](https://github.com/DataWithBaraa/sql-data-warehouse-project "Go to GitHub repository") and [SQL Data Analytics Projects](https://github.com/DataWithBaraa/sql-data-analytics-project "Go to GitHub repository") by [Data With Baraa](https://www.github.com/DataWithBaraa "Go to GitHub repository"), which provide the dataset and guide the upstream SQL work.
+This independent project builds on my DWP and DAP that are based on the guided [SQL Data Warehouse](https://github.com/DataWithBaraa/sql-data-warehouse-project "Go to GitHub repository") and [SQL Data Analytics Projects](https://github.com/DataWithBaraa/sql-data-analytics-project "Go to GitHub repository"), respectively, by [Data With Baraa](https://www.github.com/DataWithBaraa "Go to GitHub repository"), which provide the dataset and guide the upstream SQL work.
 
 Unlike my two earlier projects, this one is not guided: the business questions, semantic model, Power Query steps, DAX measures, and report design are my own.
 
