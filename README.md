@@ -228,7 +228,7 @@ Sales YoY % =
 VAR SelectedYear = MAX(dim_date[Year])
 RETURN
     IF(
-        SelectedYear <= 2011,
+        NOT HASONEVALUE(dim_date[Year]) || SelectedYear <= 2011,
         BLANK(),
         DIVIDE([Total Sales] - [Sales PY], [Sales PY])
     )
